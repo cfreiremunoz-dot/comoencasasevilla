@@ -14,6 +14,190 @@ export type Database = {
   }
   public: {
     Tables: {
+      guide_profiles: {
+        Row: {
+          bio: string
+          created_at: string
+          display_name: string
+          id: string
+          stripe_account_id: string | null
+          stripe_charges_enabled: boolean
+          stripe_details_submitted: boolean
+          stripe_payouts_enabled: boolean
+          updated_at: string
+          user_id: string
+          verification_notes: string | null
+          verification_status: string
+          verified_at: string | null
+          verified_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bio: string
+          created_at?: string
+          display_name: string
+          id?: string
+          stripe_account_id?: string | null
+          stripe_charges_enabled?: boolean
+          stripe_details_submitted?: boolean
+          stripe_payouts_enabled?: boolean
+          updated_at?: string
+          user_id: string
+          verification_notes?: string | null
+          verification_status?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          bio?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          stripe_account_id?: string | null
+          stripe_charges_enabled?: boolean
+          stripe_details_submitted?: boolean
+          stripe_payouts_enabled?: boolean
+          updated_at?: string
+          user_id?: string
+          verification_notes?: string | null
+          verification_status?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: []
+      }
+      guide_verification_events: {
+        Row: {
+          actor_user_id: string
+          created_at: string
+          guide_id: string
+          id: string
+          notes: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_user_id: string
+          created_at?: string
+          guide_id: string
+          id?: string
+          notes?: string | null
+          status: string
+        }
+        Update: {
+          actor_user_id?: string
+          created_at?: string
+          guide_id?: string
+          id?: string
+          notes?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guide_verification_events_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: false
+            referencedRelation: "guide_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guide_verification_messages: {
+        Row: {
+          body: string
+          created_at: string
+          guide_id: string
+          id: string
+          sender_user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          guide_id: string
+          id?: string
+          sender_user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          guide_id?: string
+          id?: string
+          sender_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guide_verification_messages_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: false
+            referencedRelation: "guide_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guided_visits: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          duration_minutes: number
+          guide_id: string
+          id: string
+          image_url: string | null
+          meeting_point: string
+          neighborhood: string
+          price_per_person_cents: number
+          slug: string
+          status: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          description: string
+          duration_minutes: number
+          guide_id: string
+          id?: string
+          image_url?: string | null
+          meeting_point: string
+          neighborhood: string
+          price_per_person_cents: number
+          slug: string
+          status?: string
+          summary: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          duration_minutes?: number
+          guide_id?: string
+          id?: string
+          image_url?: string | null
+          meeting_point?: string
+          neighborhood?: string
+          price_per_person_cents?: number
+          slug?: string
+          status?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guided_visits_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: true
+            referencedRelation: "guide_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       news_articles: {
         Row: {
           author_name: string
@@ -143,6 +327,25 @@ export type Database = {
         }
         Relationships: []
       }
+      site_pages: {
+        Row: {
+          content: NonNullable<Json>
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_routes: {
         Row: {
           data: NonNullable<Json>
@@ -181,6 +384,25 @@ export type Database = {
           key?: string
           updated_at?: string
           value?: string
+        }
+        Relationships: []
+      }
+      stripe_webhook_events: {
+        Row: {
+          created_at: string
+          event_id: string
+          event_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_id: string
+          event_type: string
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          event_type?: string
         }
         Relationships: []
       }
@@ -234,11 +456,109 @@ export type Database = {
         }
         Relationships: []
       }
+      visit_bookings: {
+        Row: {
+          created_at: string
+          guest_count: number
+          hold_expires_at: string
+          id: string
+          idempotency_key: string
+          platform_fee_cents: number
+          slot_id: string
+          status: string
+          stripe_payment_intent_id: string | null
+          stripe_session_id: string | null
+          total_amount_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          guest_count: number
+          hold_expires_at: string
+          id?: string
+          idempotency_key: string
+          platform_fee_cents: number
+          slot_id: string
+          status?: string
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          total_amount_cents: number
+        }
+        Update: {
+          created_at?: string
+          guest_count?: number
+          hold_expires_at?: string
+          id?: string
+          idempotency_key?: string
+          platform_fee_cents?: number
+          slot_id?: string
+          status?: string
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          total_amount_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visit_bookings_slot_id_fkey"
+            columns: ["slot_id"]
+            isOneToOne: false
+            referencedRelation: "visit_slots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      visit_slots: {
+        Row: {
+          active: boolean
+          capacity: number
+          created_at: string
+          id: string
+          starts_at: string
+          visit_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          capacity: number
+          created_at?: string
+          id?: string
+          starts_at: string
+          visit_id: string
+        }
+        Update: {
+          active?: boolean
+          capacity?: number
+          created_at?: string
+          id?: string
+          starts_at?: string
+          visit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visit_slots_visit_id_fkey"
+            columns: ["visit_id"]
+            isOneToOne: false
+            referencedRelation: "guided_visits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      create_visit_booking_hold: {
+        Args: {
+          p_guest_count: number
+          p_idempotency_key: string
+          p_slot_id: string
+        }
+        Returns: {
+          booking_id: string
+          hold_expires_at: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
